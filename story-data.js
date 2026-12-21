@@ -4,7 +4,7 @@
    choices:[{id,label,consequence,changes,clip,nextSceneId?}], nextSceneId,
    soundEffects, transition. Conditions use {variable, operator, value}. */
 window.STORY = {
- backgrounds:{office:'assets/backgrounds/office.svg',bedroom:'assets/backgrounds/bedroom.svg',cafeteria:'assets/backgrounds/cafeteria.svg',meeting:'assets/backgrounds/meeting.svg',home:'assets/backgrounds/home.svg'},
+ backgrounds:{office:'assets/backgrounds/office.png',bedroom:'assets/backgrounds/bedroom.png',cafeteria:'assets/backgrounds/cafeteria.png',meeting:'assets/backgrounds/meeting.png',home:'assets/backgrounds/home.png'},
  integration:{riseCompletion:true,targetOrigin:'*'},
  audio:{music:null,office:null,alarm:null,notification:null,select:null,rewind:null},
  screenCopy:{
