@@ -151,7 +151,35 @@ function finish(){
 $('#historyBtn').onclick=()=>{openModal('Dialogue history',history.length?history.map(h=>`<article class="history-line"><small>${esc(h.chapter)} · ${esc(h.speaker)}</small><p>${esc(h.text)}</p></article>`).join(''):'<p>Your story hasn’t started yet.</p>');};
 $('#settingsBtn').onclick=()=>{openModal('Make yourself comfortable',`<label class="setting-label" for="textSpeed">Text speed</label><select id="textSpeed"><option value="45">Relaxed</option><option value="26">Standard</option><option value="12">Quick</option><option value="0">Instant</option></select><p class="small-note">Space or Enter advances dialogue. Click while typing to reveal the full line. Motion follows your device’s reduced-motion setting.</p><div id="restartAction"></div>`);$('#textSpeed').value=settings.speed;$('#textSpeed').onchange=e=>{settings.speed=+e.target.value;saveSettings();};$('#restartAction').append(button('Restart story',()=>{openModal('Start a new story?','<p>This will replace your current playthrough.</p><div id="restartConfirm"></div>');$('#restartConfirm').append(button('Restart game',()=>{modal.close();consequence=false;pendingNext=null;start();}),button('Keep playing',()=>modal.close(),'secondary'));},'secondary'));};
 $('#soundBtn').onclick=()=>{settings.sound=!settings.sound;saveSettings();soundLabel();audio.ambient(audio.mode||'music');if(settings.sound)audio.play('select');};
-$('#fullscreenBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('#game').requestFullscreen)await $('#game').requestFullscreen();else throw new Error('unsupported');}catch(e){openModal('Fullscreen unavailable','<p>Your browser or course embed does not allow fullscreen. The game remains playable in this view.</p>');}};
+const viewport=$('#viewport');
+if(viewport){
+ const stage=$('#game'), fullscreenButton=$('#fullscreenBtn');
+ const fit=()=>{
+  const scale=Math.min(viewport.clientWidth/stage.offsetWidth,viewport.clientHeight/stage.offsetHeight);
+  viewport.style.setProperty('--stage-scale',scale);
+ };
+ const syncFullscreen=()=>{
+  const active=document.fullscreenElement===viewport;
+  const label=active?'Exit fullscreen preview':'Enter fullscreen preview';
+  fullscreenButton.textContent=active?'⛶ Exit fullscreen':'⛶ Fullscreen';
+  fullscreenButton.title=label;
+  fullscreenButton.setAttribute('aria-label',label);
+  fullscreenButton.setAttribute('aria-pressed',String(active));
+  fit();
+ };
+ new ResizeObserver(fit).observe(viewport);
+ document.addEventListener('fullscreenchange',syncFullscreen);
+ fullscreenButton.onclick=async()=>{
+  try{
+   if(document.fullscreenElement===viewport)await document.exitFullscreen();
+   else if(viewport.requestFullscreen)await viewport.requestFullscreen();
+   else throw new Error('unsupported');
+  }catch(e){
+   openModal('Fullscreen unavailable','<p>Your browser or course embed does not allow fullscreen. The game remains playable in this view.</p>');
+  }
+ };
+ syncFullscreen();
+}
 $('#closeModal').onclick=()=>modal.close();
 $('#homeLink').onclick=e=>{e.preventDefault();$('#settingsBtn').click();};
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});

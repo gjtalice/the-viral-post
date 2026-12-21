@@ -6,7 +6,11 @@ A complete, buildless visual novel prototype for **Before You Post: Responsible 
 
 Unzip the package and open **index.html** in a modern browser. No installation, server, account, API, or internet connection is required. Keep the assets beside the HTML. Audio begins muted; select **Sound on** to enable synthesized prototype music and effects. For authoring, any static server also works.
 
-On desktop/tablet, the stage favors 16:9. On small screens it becomes taller to preserve readable dialogue and controls. The editor and expanded notifications scroll when needed. Your current playthrough and preferences are stored locally when browser storage is available; blocked storage never prevents play. Refresh, then select **Continue** to resume the current scene. A completed ending can be replayed; **Finish story** clears its saved run.
+The game uses a fixed 1600 × 900 stage. It scales to fit the available window or iframe at 16:9. Use **Fullscreen** to fill the available screen while keeping the entire stage visible. The editor and expanded notifications can scroll within the stage. Your current playthrough and preferences are stored locally when browser storage is available; blocked storage never prevents play. Refresh, then select **Continue** to resume the current scene. A completed ending can be replayed; **Finish story** clears its saved run.
+
+## Local development
+
+Run `node dev-server.mjs` with Node.js 22 or newer, then open `http://127.0.0.1:5173/`. CSS changes update in place. HTML, scripts, and asset changes refresh the preview automatically. Open `http://127.0.0.1:5173/tests.html` for the regression tests. The standalone game does not depend on the development server.
 
 ## Files
 
